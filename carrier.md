@@ -1,6 +1,6 @@
 ---
 title: "Carriers"
-description: "Set up carriers in Shipper TMS with default resources, rate comparison options, scheduling data, telematics links, and values used on Transport Orders."
+description: "Set up carriers in Shipper TMS for default resources, rate comparison, scheduling, and telematics."
 ---
 
 # Carriers
@@ -60,6 +60,10 @@ When you select a carrier on a Transport Order:
 - the default vehicle can be filled automatically,
 - the default driver can be filled automatically,
 - carrier-related telematics actions become available if the carrier has a telematics setup.
+
+The carrier's **Default Unit Type** takes priority when it is filled. If it is blank, the order uses the unit type of the vehicle selected by the carrier or its default driver. This keeps that vehicle's capacity, transportation conditions, and compartment configuration on the order.
+
+When you change carriers and neither the new carrier nor its selected vehicle provides a unit type, the previous type, capacity limits, and compartment configuration are cleared. Clearing the carrier also clears this profile. You can still set or clear **Vehicle Type Code** explicitly on an **Open** order; the usual compartment checks apply when the order is saved. When a route or zone supplies the carrier and then a vehicle, that later vehicle selection can still change the type.
 
 ## Related
 

@@ -1,6 +1,6 @@
 ---
 title: "Map Location Types"
-description: "Create map location types in Shipper TMS to classify customers, vendors, depots, ports, hubs, airports, and default mapping behavior for location records."
+description: "Create Map Location Types to classify customer, vendor, depot, port, hub, and airport locations in Shipper TMS."
 ---
 
 # Map Location Types

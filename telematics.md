@@ -1,6 +1,6 @@
 ---
 title: "Telematics"
-description: "Connect Shipper TMS with telematics providers such as Geotab, Samsara, and Webfleet to publish dispatches, sync execution facts, and review activity logs."
+description: "Connect Shipper TMS to telematics providers such as Geotab, Samsara, and Webfleet."
 ---
 
 # Telematics
@@ -39,6 +39,16 @@ A connected order can expose actions such as:
 - **Telematics Links**.
 
 The exact action result depends on the provider, credentials, mapping, and provider-side configuration.
+
+## Fleet Map
+
+Open **Telematics Fleet Map** from the Dispatcher or Agent Role Center to view all saved vehicle positions available to you in the current company, across its telematics setups. A vehicle does not need an internal mapping to appear; mapping adds the corresponding Shipper TMS vehicle and driver details.
+
+The map shows the last saved positions. Opening it does not run provider synchronization. Check the recorded time in the vehicle details and use the position synchronization actions when you need updated data.
+
+For a narrower view, open **Telematics Vehicle Locations**. **Show on Map** displays the current vehicle. **Show Selected Vehicles on Map** uses the current list filters, so filter the list to the vehicles you want before choosing it.
+
+Fleet Map requires **Google Map** as the map provider in Shipper TMS Setup and a configured Google API key. Positions with both latitude and longitude equal to zero are omitted. If the requested view has no positions with coordinates, a message explains that there is nothing to display.
 
 ## Security note
 

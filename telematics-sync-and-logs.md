@@ -1,6 +1,6 @@
 ---
 title: "Telematics Sync and Logs"
-description: "Review Shipper TMS telematics sync streams, inbound messages, logs, state fields, retry guidance, provider responses, and integration troubleshooting data."
+description: "Review telematics sync streams, inbound messages, logs, sync state, and retry information."
 ---
 
 # Telematics Sync and Logs
@@ -52,9 +52,20 @@ Use telematics logs and sync pages when you need to confirm what was received fr
 
 ## Retry guidance
 
+A delayed error from an earlier processing attempt does not replace the result
+of a later replay. After a successful replay, the message keeps its processed
+status, processing time, and processed record count. Existing incorrect statuses
+are not repaired automatically; review affected messages before replaying them.
+
+Webhook processing and replay read the full saved message and headers, including
+multiline JSON. Original line endings are preserved for signature validation.
+To retry an earlier multiline message, open **Telematics Inbound Messages** and find the **Failed** or **Dead Letter** entry by setup and **Delivery ID**. Review **Error Message**, correct the cause, and choose **Replay Message** on that row. Replay processes the original saved message and headers. Check **Status**, **Processed At**, and **Processed Records** for the result.
+
+For a sync stream failure, use the log and sync state for that setup.
+
 1. Open **Telematics Log Entries** and find the latest failed log for the setup.
 2. Check the message and affected sync type.
-3. Review **Telematics Sync State** for last error category and next poll time.
+3. Review **Telematics Sync States** for the last error category and next poll time.
 4. Fix provider credentials, mapping, webhook setup, or data quality as needed.
 5. Retry the specific sync stream or refresh the affected Transport Order.
 6. If a lock is stale, ask an administrator to review sync locks before forcing another run.

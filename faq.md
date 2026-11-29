@@ -1,6 +1,6 @@
 ---
 title: "FAQ"
-description: "Find answers to common Shipper TMS questions about installation, licensing, permissions, setup, planning tools, execution workflows, maps, and troubleshooting."
+description: "Find quick answers to common installation, setup, planning, and execution questions for Shipper TMS."
 ---
 
 # Frequently asked questions
@@ -9,7 +9,11 @@ description: "Find answers to common Shipper TMS questions about installation, l
 
 ### Who needs a Shipper TMS license?
 
-Only users who work directly with TMS features need a Shipper TMS license.
+Users who plan or manage transport need a TMS entitlement and the corresponding permissions. Business Central Device and Device Embedded plans can supply the entitlement. Users who only release or post standard sales, purchase or transfer documents can continue under their normal Business Central access when those documents have a linked transport plan. [Who needs a license](buylicenses.md#who-needs-a-license)
+
+### Why does a document say I cannot open its transport details?
+
+If a source document has an active Transport Request or Transport Order you cannot open, its card shows the document numbers and explains whether the cause is a missing license or permissions. Quote those numbers to your planner. If you need access, open **Shipper TMS License** and choose **Download Summary** for your administrator. [Notification about linked transport documents](source-documents.md#notification-about-linked-transport-documents)
 
 ### Which permission set should a planner receive?
 
@@ -41,7 +45,7 @@ Use them when incompatible goods such as frozen and ambient cargo must be kept s
 
 ### Why is **Create Transport Request** not available on a Sales Order?
 
-For an unposted Sales Order card, the document must be **Released**, and the document must still contain eligible quantities that are not already assigned to a Transport Request.
+On the Sales Order card, check that the order is **Released**, your user has TMS access, and **Transport Request Policy** allows manual creation. If the action runs but creates no request, open **Transport Request Planning** to check the remaining eligible quantities.
 
 ### What is the difference between **Create Transport Request** and **Transport Request Planning**?
 
@@ -50,6 +54,10 @@ Use **Create Transport Request** for the normal one-step creation flow. Use **Tr
 ### Can one document create more than one Transport Request?
 
 Yes. That is exactly what **Transport Request Planning** is for.
+
+### Do I need another Transport Request to invoice a posted sales shipment?
+
+No. Use **Get Shipment Lines** on the Sales Invoice. You can release and post the invoice while the delivery is still in progress. The shipment keeps its Transport Request and Transport Order. On a mixed invoice, only separately entered, eligible item lines can create new transport demand. See [invoicing a posted sales shipment](source-documents.md#invoice-a-posted-sales-shipment-before-posting-transport).
 
 ### Why can I not release a Transport Request?
 
@@ -89,7 +97,9 @@ Most planning changes require **Open** status. Reopen the order if it is **Relea
 
 ### Why are warehouse documents not created?
 
-The Transport Order must be **Released**, and the linked loading or unloading location must require warehouse shipment or receipt handling. Source lines must still have outstanding warehouse quantity.
+Run **Create Warehouse Documents** on a **Released** Transport Order. Check **Require Shipment** at the shipping warehouse or **Require Receive** at the receiving warehouse. Open warehouse lines, including work created directly in Business Central, may already cover the source quantity allocated to the trip.
+
+For a transfer with goods moving through an in-transit location, post the transfer shipment first. Run the action again on the Released Transport Order to create the receipt for this trip's goods still in transit. If a later partial shipment makes more goods available, repeat the action for that quantity. See [transfer warehouse documents](warehouse-documents.md#transfer-orders).
 
 ## Planning pages
 

@@ -1,6 +1,6 @@
 ---
 title: "Use Case: Plan a Delivery with Your Own Fleet"
-description: "Follow this Shipper TMS use case to plan a delivery with your own fleet, assign vehicles and drivers, check conflicts, release the order, and review results."
+description: "Use vehicle and driver planning tools to plan a delivery with company fleet resources."
 ---
 
 # Use case: Plan a delivery with your own fleet

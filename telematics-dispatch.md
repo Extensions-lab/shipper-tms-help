@@ -1,6 +1,6 @@
 ---
 title: "Telematics Dispatch"
-description: "Publish, cancel, refresh, and review Shipper TMS Transport Order dispatches sent to telematics providers, including statuses, provider IDs, and results."
+description: "Publish, cancel, refresh, and review Transport Order dispatches sent to a telematics provider."
 ---
 
 # Telematics Dispatch
@@ -29,6 +29,10 @@ Expected result:
 - The record stores provider, setup code, external dispatch ID, external status, vehicle and driver external IDs, stop count, and publish result.
 - Provider-side route or dispatch data is available according to the provider's rules.
 
+For Samsara, the route is assigned to the selected driver. If no driver is selected, it is assigned to the vehicle. A vehicle mapping is required in both cases; a selected driver must also have a mapping. The dispatch record keeps both vehicle and driver details even when the route is assigned only to the driver.
+
+Each published Samsara route and stop has its own integration identifier, including repeated visits to the same waypoint. Previously published routes remain readable after an extension update; the update does not republish or rewrite them.
+
 ![Telematics dispatch log](resources/telematics/screenshot-telematics-dispatch-log.png)
 
 ## Cancel or refresh a dispatch
@@ -36,9 +40,13 @@ Expected result:
 | Action | Use it when | Result |
 |---|---|---|
 | **Cancel Telematics Dispatch** | The dispatch should no longer be active in the provider | Sends a cancel request and updates the dispatch status |
-| **Refresh from Telematics** | Provider status or stops may have changed | Reads provider data and updates local dispatch or execution facts |
-| **Sync Execution Facts** | Execution entries need to be rebuilt from provider data | Creates or updates execution entries when the provider supplies facts |
+| **Refresh from Telematics** | The published route may have changed | Reads the provider route and offers to apply a compatible change in stop order |
+| **Sync Execution Facts** | You need updated driver assignments, positions, trips, or routes | Runs the supported, enabled streams for this telematics setup and reports which streams ran or were skipped |
 | **Show Location** | Dispatcher needs current vehicle position | Opens current mapped vehicle location when available |
+
+**Refresh from Telematics** can reorder existing route stops only when the local and provider routes contain the same stop identities and number of groups. If stops were added, removed, replaced, or cannot be matched, the preview explains the difference and does not offer automatic apply. It does not add or delete transport requests.
+
+If local stops are added, removed, or reordered, or their waypoints change after the preview, applying that preview is rejected. Run **Refresh from Telematics** again to review the current route before applying changes.
 
 ## Dispatch statuses and review fields
 

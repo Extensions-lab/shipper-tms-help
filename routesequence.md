@@ -1,6 +1,6 @@
 ---
 title: "Route Sequence"
-description: "Control the planned delivery order of stops on the same Shipper TMS route, define customer sequences, and carry route sequence values into planning rules."
+description: "Use Route Sequence to control the planned delivery order of stops on the same route in Shipper TMS."
 ---
 
 # Route Sequence
@@ -48,8 +48,8 @@ Lower numbers are visited first.
 
 ## How it flows into transportation
 
-1. The route and route sequence flow from master data into the source document.
-2. When you create a **Transport Request**, the same **Route Sequence** is copied to the request.
+1. Review **Route sequence** on the sales, purchase, or transfer document. You can use its default or enter a different sequence for this trip while the field is editable.
+2. Create a **Transport Request**. It copies the sequence saved on that document, including zero. For a posted source, it uses the sequence saved at posting.
 3. When you assign the request to a **Transport Order**, the route sequence is copied to the transport lines.
 4. On the **Transport Order**, you can run **Route Sequence Optimization** to reorder stops by that value.
 

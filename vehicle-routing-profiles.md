@@ -1,6 +1,6 @@
 ---
 title: "Vehicle Routing Profiles"
-description: "Define Shipper TMS vehicle routing profiles for Azure Maps truck routing, including height, weight, hazmat, toll, tunnel, and logistic unit constraints."
+description: "Use Vehicle Routing Profiles to define Azure Maps truck-routing constraints for logistic unit types."
 ---
 
 # Vehicle Routing Profiles
@@ -55,13 +55,21 @@ A routing profile can describe:
 3. Review the created profiles.
 4. Adjust dimensions, weight, hazardous-load, and avoid settings to match your fleet.
 
+This action also creates or refreshes the linked example vehicle unit types. Existing profiles and types with the same codes are updated after confirmation. The unit types use the company's base measurement units, with the example dimensions and weights converted accordingly.
+
 ## Assign a profile to a unit type
 
 1. Open [Logistic Unit Types](logisticunittype.md).
 2. Open the unit type that represents the vehicle or equipment profile.
 3. Fill **Vehicle Routing Profile Code**.
-4. Review dimensions and maximum weight.
+4. If offered, confirm whether to copy the profile's external dimensions and maximum weight to the unit type.
 5. Save the record.
+
+Profile dimensions are always in meters and weights in kilograms. When you accept the copy, values are converted into the unit type's selected units and rounded to their configured precision. The unit type's units are preserved. A prompt is shown only when a positive profile value would change one of the corresponding fields after conversion.
+
+Zero profile values leave the corresponding unit type fields unchanged. Choosing **No** assigns the profile while keeping existing dimensions and maximum weight. Internal dimensions, payload, and footage are not copied from the profile. Set **Travel Mode** to **Truck** before entering truck dimensions or weight restrictions.
+
+For example refresh and correction of previously stored values, see [Logistic Unit Types](logisticunittype.md#review-existing-values-after-an-update).
 
 ## Use the profile on a route calculation
 

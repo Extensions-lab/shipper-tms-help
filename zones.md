@@ -1,6 +1,6 @@
 ---
 title: "Zones"
-description: "Create Shipper TMS zones for planning, rating, maps, routing, geofences, location grouping, geometry setup, and links to map locations and telematics."
+description: "Use Zones to group locations geographically and connect internal zone logic with telematics geofences in Shipper TMS."
 ---
 
 # Zones
@@ -66,6 +66,24 @@ Use zone geometry when the system or integration needs a physical area, not just
 
 Telematics integrations can synchronize provider geofences into telematics zone records. Map or review those records before relying on them for dispatch or execution logic.
 
+### Polygon points and boundaries
+
+Enter polygon points in boundary order. You can repeat the first point at the end or enter the same point in consecutive rows; these repeats do not change the area used by **Assign Zone**. Stored points remain in the order entered or imported.
+
+Each polygon area or hole needs at least three different points that do not all lie on one straight line. You can save points while entering an unfinished contour, but it does not match any location until it meets this requirement. Other areas and zones can still match locations.
+
+A point on the boundary of a main area belongs to that area. A point inside a hole or on its boundary is excluded from the associated area. Holes apply only to areas with the same **Part No.**; another part of a multi-area zone can still include the location.
+
+### Circle radius and generated Geotab zones
+
+Enter a positive **Radius (m)** for a circle. Local zone matching calculates the spherical distance from the centre in metres, including for circular exclusion areas; the longitude scale is not treated as constant across latitudes.
+
+When a stop needs a **newly generated Geotab zone**, its circle is exported as an inscribed 48-sided polygon. For ordinary small zones, the boundary between vertices is approximately 0.214% of the radius inside the ideal circle: about 21 cm for a 100-metre radius. A point extremely close to the circle boundary can therefore be inside the local circle but outside the generated polygon.
+
+New circle generation reports an error for an invalid radius or coordinate range, or when the circle touches/crosses the 180-degree meridian or reaches a pole. It does not silently substitute a rectangle. Use an appropriate existing external-zone mapping or adjust the geometry for these export cases. Local circle matching does not have the single-polygon export restriction.
+
+Existing mapped zones and previously generated stop-zone references are reused, not automatically rebuilt. Updating Shipper TMS does not repair contours already stored in Geotab or reassign existing Map Locations. Review those separately; do not delete external zones that active routes still reference.
+
 ## Create an internal zone
 
 1. Search for **Zones**.
@@ -93,7 +111,11 @@ This is useful for complex yards, terminals, or city regions.
 2. Make sure the location has coordinates.
 3. Choose **Assign Zone** or fill the zone reference directly.
 
+If several active zones contain the location, **Assign Zone** offers a choice of matching zones. Avoid commas in zone codes and descriptions used in this menu: commas are interpreted as option separators. Cancelling keeps the current assignment.
+
 After that, the Map Location can be used with a geographic zone context during planning and integration.
+
+Existing zone assignments stay in place after an update. If a location was previously assigned using a polygon with repeated points, review its zone reference and use **Assign Zone** to recalculate it where appropriate. If no zone matches, clear or correct the previous **Zone Code** manually.
 
 ## Zones and telematics
 

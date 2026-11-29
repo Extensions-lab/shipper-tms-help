@@ -1,6 +1,6 @@
 ---
 title: "Logistic Unit Types"
-description: "Define logistic unit types for Shipper TMS capacity planning, equipment profiles, container dimensions, vehicle routing constraints, and load calculations."
+description: "Use Logistic Unit Types to define standard container and equipment capacity profiles that support Shipper TMS planning."
 ---
 
 # Logistic Unit Types
@@ -47,7 +47,23 @@ Use **Vehicle Routing Profile Code** when the unit type represents equipment tha
 
 The profile can carry routing constraints such as dimensions, weight, axle weight, hazardous load, and road restrictions.
 
+When you select a profile on the unit type card, you can accept an update of external **Length**, **Width**, **Height**, and **Max Weight**. Profile values are converted from meters and kilograms into the unit type's selected linear and weight units, using their rounding precision. The selected units stay unchanged. For example, a length of 10 meters becomes approximately 32.8084 feet when the type uses feet.
+
+Only positive profile values are copied; zero values leave the corresponding fields unchanged. Declining the update keeps the existing dimensions and weight while assigning the profile. This update does not change internal dimensions, payload, or footage.
+
 For setup, see [Vehicle Routing Profiles](vehicle-routing-profiles.md).
+
+## Default vehicle unit types
+
+Choose **Set Default Vehicle Unit Types** to create or refresh the example vehicle types and their linked routing profiles. After confirmation, existing records with the same codes are updated, including any customizations to those examples or profiles.
+
+The examples use the company's base linear, volume, and weight units from Logistic Units Setup. Their dimensions, weights, and footage are converted into those units, and volume is calculated from the converted dimensions.
+
+## Review existing values after an update
+
+Updating Shipper TMS does not automatically repair previously stored dimensions or capacity values. If a unit type was populated from a profile while using units other than meters and kilograms, review its physical dimensions and weight. To copy the correct profile values again, clear and reselect the intended profile on the card, then accept the update.
+
+Use the default refresh action only when you intend to restore the example types and linked profiles. Review custom types individually. Existing Transport Orders and planning slots can retain saved capacity values; review those records separately after correcting a unit type.
 
 ## Configuration examples
 

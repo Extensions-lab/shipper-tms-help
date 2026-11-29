@@ -1,6 +1,6 @@
 ---
 title: "Customer Stop Pre-Planner"
-description: "Plan customer stops before creating or updating loads, sequence deliveries, review windows and warnings, and assign stops through Truck Load Management."
+description: "Use Customer Stop Pre-Planner to plan customer stops, apply stop sequence, and assign or move stops through Truck Load Management."
 ---
 
 # Customer Stop Pre-Planner
@@ -73,7 +73,7 @@ Use the worksheet as a temporary planning surface:
 5. Select stop rows with the standard Business Central row selection when an assignment, move, or map-preview action should operate on several rows. If no row selection is active, selected-stop actions use the current row.
 6. Use **Show Selected Route** to preview the selected customer stops on the map in the current Sequence order.
 7. Use **Reschedule Selected Requests** when the load or unload date/time must be changed for all Transport Requests behind the selected stops.
-8. Apply the sequence, build a Transport Order, assign stops to a truck slot, or move stops to another truck.
+8. Apply the sequence, build a Transport Order, assign stops to a truck slot, move stops to another existing Transport Order, or move stops through another truck slot.
 
 The page can be refreshed at any time with **Refresh**. Refresh rebuilds the temporary worksheet from current Transport Requests or Transport Order Lines.
 
@@ -85,17 +85,31 @@ Use:
 
 - **Move Up** and **Move Down** for quick changes,
 - **Renumber Sequence** to create clean 10, 20, 30 numbering,
+- **Optimize Route** to calculate the shortest route by distance or duration from the common loading map location through the unload map locations of all currently visible unassigned rows,
+- **Preview Route** to show all currently visible stops with a Sequence on the map in Sequence order; in pre-planning mode, assigned stops are excluded,
 - **Auto-sequence by Map Coordinates** for a nearest-neighbour draft based on unload map-location GPS coordinates, not provider road distance,
-- **Show Selected Route** to open the selected customer stops on the map in the current Sequence order,
+- **Preview Selected Stops** to open only the selected customer stops on the map in the current Sequence order,
 - **Apply Sequence** to write the route sequence back to the Transport Order.
 
 Apply Sequence is allowed only while the Transport Order is **Open**. Shipper TMS applies the stop order through **Route Sequence** and then uses the existing route sequence optimization logic to rebuild Transport Lines.
 
 This does not calculate a new road-optimized route and does not override the dispatcher order. The existing route sequence logic sorts Transport Lines by the Route Sequence that the dispatcher selected, then normalizes related load lines and carrier route points.
 
+**Optimize Route** uses the existing Route Optimization engine and the **Skip Route Optimization Wizard** setting. When the setting is off, the wizard lets the dispatcher choose distance or duration. When the setting is on, optimization runs immediately with the default distance option. The action does not write to Transport Requests or Transport Orders; it only updates the temporary **Sequence** values in Customer Stop Pre-Planner.
+
+Route optimization includes only currently visible **Unassigned** rows after the worksheet filters and any standard Business Central page filters. Stops already linked to a Transport Order, including mixed stops that contain assigned requests, are excluded because their route order belongs to Transport Order planning. In Transport Order mode, use the Transport Order route optimization tools instead.
+
+The route start is not entered manually. Customer Stop Pre-Planner derives it from **Shipper Map Location No.** on every underlying Transport Request. All Transport Requests inside one aggregated customer stop must use the same loading map location, and all optimized stops must share that same loading point. If one customer stop contains requests from different loading points, or different visible stops use different loading points, optimization is blocked with an explanation. This prevents the unload-based worksheet grouping from hiding an invalid multi-origin route.
+
+Every optimized row must have an **Unload Map Location No.** The current exhaustive optimizer supports up to 10 unique unload map locations.
+
 Map distance sequencing uses existing **TMAS Map Location** latitude and longitude values. If a vehicle has a default map location, that location is used as the route start; otherwise, the first stop with coordinates is used as the start. Stops without GPS coordinates are placed after mapped stops and marked with a warning.
 
-Show Selected Route uses the selected stop rows and their current Sequence. It does not optimize or renumber the stops; it only shows the route on the map in the dispatcher-selected order. The preview starts from the first loading or start map location that can be found for the selection, then goes to the first selected unload stop and continues through the remaining selected unload stops. If only one unload stop is selected and no separate start point is available, the action opens that customer stop on the map.
+Preview Selected Stops uses the selected stop rows and their current Sequence. It does not optimize or renumber the stops; it only shows the route on the map in the dispatcher-selected order. The preview starts from the first loading or start map location that can be found for the selection, then goes to the first selected unload stop and continues through the remaining selected unload stops. If only one unload stop is selected and no separate start point is available, the action opens that customer stop on the map.
+
+Preview Route does not require row selection. It uses every currently visible row with a Sequence greater than zero and displays the resulting route in Sequence order. In Transport Request pre-planning, only unassigned stops are included, matching the Optimize Route scope. The rows may have different existing Route No. or Delivery Schedule values because they are still being assembled into a new planned route, but all underlying Transport Requests must use the same loading map location.
+
+Move Up and Move Down move the current row within that same visible sequenced route. They are not limited by the Transport Request's previous Route No. or Delivery Schedule. Stops without a Sequence are not part of the planned route and must be numbered before they can be moved.
 
 ## Delivery windows and warnings
 
@@ -128,9 +142,9 @@ Typical steps:
 4. Keep **Show Mode** = Unassigned when the goal is to create or assign a new trip.
 5. Choose **Refresh**.
 6. Review one row per customer stop. Each row can include several underlying Transport Requests for different transport conditions.
-7. Enter or adjust **Sequence**.
-8. Optionally choose **Auto-sequence by Map Coordinates** to create a draft sequence from unload map-location GPS coordinates, then adjust manually.
-9. Select the stop rows and choose **Show Selected Route** if you want to review the planned driving order on the map before assigning a truck.
+7. Enter or adjust **Sequence**, or choose **Optimize Route**. The system validates that all underlying Transport Requests have one common loading map location and uses it as the first route point.
+8. Optionally choose **Auto-sequence by Map Coordinates** for the simpler GPS-coordinate heuristic, then adjust manually.
+9. Choose **Preview Route** to review all visible sequenced stops, or select particular rows and choose **Preview Selected Stops** to review only those stops.
 10. Select the customer stop rows that should become part of the same truck assignment.
 11. Choose **Create Draft Transport Order** if the trip should be created now but the truck is not known yet. If any selected stop has no sequence, the worksheet numbers the selected stops automatically as 10, 20, 30, and so on before creating the order.
 12. Choose **Assign Stops to Truck Slot** if the truck slot is already known.
@@ -167,8 +181,8 @@ Typical steps:
 1. Open an existing Transport Order.
 2. Choose **Customer Stop Planning**.
 3. Review the customer stops, delivery windows, transport condition totals, assigned vehicle context, source documents, and Current Trip Summary.
-4. Change **Sequence** manually or with **Move Up**, **Move Down**, **Renumber Sequence**, or **Auto-sequence by Map Coordinates**.
-5. Select at least two stops and choose **Show Selected Route** when the dispatcher wants to preview the current stop order on the map.
+4. Change **Sequence** manually or with **Move Up**, **Move Down**, **Renumber Sequence**, or **Auto-sequence by Map Coordinates**. Geographic **Optimize Route** is handled from Transport Order route planning for stops already assigned to this order.
+5. Select at least two stops and choose **Preview Selected Stops** when the dispatcher wants to preview the current stop order on the map.
 6. Choose **Apply Sequence**.
 
 Result:
@@ -187,6 +201,7 @@ Available follow-up actions:
 
 - **Open Transport Order** returns to the trip.
 - **Open Transport Requests**, **Open Transport Lines**, and **Open Source Documents** drill into the underlying records.
+- **Move Selected Stops to Another Transport Order** moves every Transport Request behind the selected customer stops to another existing Open Transport Order.
 - **Move Selected Stops to Another Truck** moves selected customer stops through Truck Load Management.
 - **Change Truck for Whole Transport Order** moves all stops of the current trip to another truck slot.
 
@@ -269,7 +284,7 @@ Use the header filters to control the worksheet:
 - **Date Basis**: Unload Date, Load Date, or Planning Base Date.
 - **Planning Date From / Planning Date To**: the current planning period.
 - **Route No.**: optional route filter.
-- **Transport Condition**: optional condition filter. The worksheet keeps a customer stop visible when at least one underlying Transport Request or Transport Line has the selected condition, for example Frozen. When this filter is active, counts, totals, the Sources FactBox, and selected-stop actions use only the matching underlying sources. Clear the filter to work with the complete customer stop across all transport conditions.
+- **Transport Condition**: optional condition filter. The worksheet keeps a customer stop visible when at least one underlying Transport Request or Transport Line has the selected condition, for example Frozen. When this filter is active, counts, totals, the Sources FactBox, and most selected-stop actions use only the matching underlying sources. **Move Selected Stops to Another Transport Order** is an exception: it always moves every Transport Request behind each selected customer stop, including requests hidden by the current Transport Condition filter.
 - **Show Mode**: Unassigned, Assigned, or All.
 
 Use **Previous Period**, **Set Planning Period**, and **Next Period** to change the planning period in Transport Requests mode. The current period is shown in the page title, matching Load Management, Truck Load Management, and the Visual Scheduler. When Customer Stop Pre-Planner is opened from a specific truck slot, the period is inherited from Truck Load Management; change the period in Truck Load Management when another truck planning period is required.
@@ -288,15 +303,21 @@ Use **Create Draft Transport Order** when the dispatcher wants to create the Ope
 
 ## Move and reassignment
 
-Use **Move Selected Stops to Another Truck** when selected stops are already assigned to one Open Transport Order and must move to another truck slot.
+Use **Move Selected Stops to Another Transport Order** when selected stops are already assigned to one Open Transport Order and must be transferred directly to another existing Open Transport Order. Select the target Transport Order and, when applicable, its target compartment.
 
-The worksheet moves customer stops as a whole. If a stop contains several Transport Requests for dry, cooled, or frozen conditions, all of those requests are evaluated and moved together. If one underlying request is blocked for the target slot, the whole selected stop-level move is blocked.
+The action is available in Transport Order mode and in Transport Requests mode when **Show Mode** is **Assigned** or **All**, including when Customer Stop Pre-Planner is opened directly or from Load Planning. In **All** mode, the selected rows must be assigned stops from one source Transport Order; unassigned rows cannot be moved by this action.
+
+This action always treats a selected customer stop as one complete unit. It moves every Transport Request behind the stop, regardless of the current **Transport Condition** filter. For example, selecting a stop while the worksheet is filtered to Frozen also moves the dry and cooled requests that belong to that same stop.
+
+The source and target Transport Orders must be different and both must be Open. Every selected Transport Request and the selected target compartment must be compatible with the target Transport Order. The operation is all-or-nothing: if any selected request cannot be moved, no request from the selection is transferred. The moved customer stops are added to the end of the target Transport Order route.
+
+Use **Move Selected Stops to Another Truck** when selected stops must instead move through Truck Load Management to another truck slot. This remains a separate action. It uses the Truck Load Management target-slot selection and evaluates capacity, compartments, statuses, and driver conflicts for the target slot. If one underlying request is blocked for the target slot, the whole selected stop-level move is blocked.
 
 Use **Change Truck for Whole Transport Order** when the complete trip should move to another truck slot. This action builds the move selection from all customer stops in the current Transport Order, then uses the same Truck Load Management move flow.
 
-Both actions use the existing Truck Load Management target-slot selection, capacity checks, compartment checks, status checks, and driver conflict checks.
+The two truck actions use the existing Truck Load Management target-slot selection, capacity checks, compartment checks, status checks, and driver conflict checks. The direct Transport Order action does not select or change a truck slot; it transfers the selected stops to the existing target Transport Order and its compartment.
 
-If the target Transport Order already contains the same Route Sequence as a selected customer stop, Customer Stop Pre-Planner blocks the operation and asks the user to renumber the selected stops or the target trip first.
+For moves through Truck Load Management, if the target Transport Order already contains the same Route Sequence as a selected customer stop, Customer Stop Pre-Planner blocks the operation and asks the user to renumber the selected stops or the target trip first.
 
 ## Vehicle assignment
 
@@ -320,6 +341,7 @@ Customer Stop Pre-Planner supports:
 - rescheduling load or unload date/time for Transport Requests behind selected customer stops,
 - building a Transport Order from selected customer stops,
 - assigning selected stops to a truck slot,
+- moving all Transport Requests behind selected customer stops to another existing Open Transport Order,
 - moving selected stops to another truck slot,
 - changing the truck for a whole Transport Order,
 - drilling down to Transport Requests, Transport Lines, source documents, consignee, map location, Load Management, and Truck Load Management.
@@ -338,6 +360,6 @@ Customer Stop Pre-Planner does not:
 
 ## Current scope
 
-This release supports Customer Stop Pre-Planner from an existing Transport Order, from Transport Request Load Planning, from Truck Load Management truck slots, as direct Transport Request pre-planning, and for stop-level move / reassignment between truck slots. Current Trip Summary is selection-aware in multi-trip/request views, so the FactBox summarizes the current trip context instead of always showing the whole worksheet.
+This release supports Customer Stop Pre-Planner from an existing Transport Order, from Transport Request Load Planning, from Truck Load Management truck slots, as direct Transport Request pre-planning, for direct whole-stop moves to another existing Open Transport Order, and for stop-level move / reassignment between truck slots. Current Trip Summary is selection-aware in multi-trip/request views, so the FactBox summarizes the current trip context instead of always showing the whole worksheet.
 
 Pallet or rolcontainer totals are outside this scope until a reliable logistic-unit-type mapping is confirmed.

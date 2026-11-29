@@ -1,6 +1,6 @@
 ---
 title: "Use Case: Create Warehouse Documents from a Transport Order"
-description: "Follow this Shipper TMS use case to create warehouse shipments or receipts from a released Transport Order and verify links back to source document records."
+description: "Create warehouse shipments or receipts from a Released Transport Order."
 ---
 
 # Use case: Create warehouse documents from a Transport Order
@@ -24,20 +24,17 @@ Use this flow when warehouse work should be driven by the transport plan.
 
 ## Steps
 
-1. Open the Transport Order.
-2. Confirm the status is **Released**.
-3. Choose **Create Warehouse Documents**.
-4. Confirm the action.
-5. Open **Show Warehouse Shipments** or **Show Warehouse Receipts**.
-6. Process the warehouse documents in the standard Business Central warehouse flow.
+1. Before creating the first documents, check **Warehouse Shipment Grouping** and **Warehouse Receipt Grouping** in **Shipper TMS Setup**. Choose **By Transport Request** for separate work by request or **By Transport Order and Location** to combine eligible quantities for the trip at each warehouse. You can use a different setting for each direction.
+2. On the **Released** Transport Order, choose **Create Warehouse Documents**. Confirm when prompted.
+3. Use **Warehouse Shipments** or **Warehouse Receipts** to open the work, then process it in Business Central.
+4. After warehouse posting, choose **Posted Warehouse Shipments** or **Posted Warehouse Receipts** on the Transport Order to review what the warehouse handled.
 
 ## Expected result
 
-- Warehouse shipments are created for eligible Sales Order lines when shipment handling applies.
-- Purchase Return Order lines are currently processed for Warehouse Shipment only when the same Transport Request also contains at least one eligible Sales Order line.
-- Warehouse receipts are created for eligible Purchase Order lines when receive handling applies.
-- Sales Return Order lines are currently processed for Warehouse Receipt only when the same Transport Request also contains at least one eligible Purchase Order line.
-- Existing warehouse documents open instead of creating duplicates.
+- Warehouses that require shipment handling receive Warehouse Shipments for eligible Sales Orders, Purchase Return Orders and outbound transfers.
+- Warehouses that require receipt handling receive Warehouse Receipts for eligible Purchase Orders, Sales Return Orders and transfers already in transit.
+- Open warehouse lines already covering the source quantity count towards the limit, including documents created directly from the source order.
+- For a transfer, run the action again after each partial shipment posts. The new receipt covers only the eligible quantity still in transit that needs warehouse handling at the destination.
 
 ## What to do next
 
@@ -49,7 +46,8 @@ Pick, ship, receive, or post the warehouse documents according to your warehouse
 |---|---|
 | Action is unavailable | Transport Order must be **Released** |
 | No warehouse document is created | Supported source line, location handling setup, and outstanding warehouse quantity |
-| Transfer line is skipped | Transfer warehouse document creation is not implemented by this action in the current version |
+| A transfer with an in-transit location produced a shipment only | Post the transfer shipment. The destination must require receipt handling and the trip must have available quantity in transit. |
+| Running the action again opens an existing document | Linked warehouse work already exists. TMS creates another document only when the trip has additional transfer quantity available for a warehouse receipt. |
 
 ## Related
 

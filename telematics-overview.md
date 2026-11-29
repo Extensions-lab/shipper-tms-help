@@ -1,6 +1,6 @@
 ---
 title: "Telematics Overview"
-description: "Understand the Shipper TMS telematics subsystem, supported providers, dispatch flow, synchronization points, mapping requirements, and operational data."
+description: "Understand the Shipper TMS telematics subsystem, supported providers, and data flows."
 ---
 
 # Telematics Overview
@@ -46,7 +46,7 @@ Transport Order publish
 Provider dispatch, route, stops, and events
     |
     v
-Execution entries and posted history
+Telematics routes, stops, and events available for review in Business Central
 ```
 
 ## Related

@@ -1,6 +1,6 @@
 ---
 title: "Use Case: Create Your First Transport Order"
-description: "Follow this Shipper TMS use case to create a first Transport Order from released Transport Requests, assign route details, release the order, and verify status."
+description: "Create a new Transport Order from released Transport Requests in Shipper TMS."
 ---
 
 # Use case: Create your first Transport Order
@@ -45,6 +45,14 @@ Use this process when the planner knows that the selected requests should travel
 13. Choose **In Progress** when the trip starts.
 14. Post the order after execution and posting prerequisites are complete.
 
+## Alternative: create one order per route
+
+On **Transport Requests**, select the requests to plan and choose **Create Transport Orders by Route**. Review the count for each route before confirming. Only unassigned **Released** requests with a **Route No.** count towards the new orders. The message lists skipped requests separately.
+
+The command creates one Transport Order for each distinct Route No. and copies that route to the order. Requests with the same route stay together even when their geographic zones differ. A common zone is copied only when all requests in that route group have the same nonblank zone.
+
+For example, if three unassigned Released requests have routes NORTH, SOUTH, and a blank route, the action creates two orders. The third request stays Released and available for planning.
+
 ## Status path
 
 Use this sequence for the first test:
@@ -80,6 +88,8 @@ After posting, the live order is moved to [Posted Transport Orders](posted-trans
 | Problem | What to check |
 |---|---|
 | **Create New Transport Order** creates nothing | Select requests with status **Released**. Open or already assigned requests are skipped. |
+| **Create Transport Orders by Route** creates nothing | Select at least one unassigned **Released** request with **Route No.** filled. |
+| A request was skipped because **Route No.** is blank | To plan it later by route, reopen the request, fill **Route No.**, release it, and run the action again. |
 | You cannot change the created order | Planning changes require **Open** status. Choose **Reopen** if needed. |
 | Distance does not calculate | Check map provider setup, route stop map locations, and mode of transport. |
 | Warehouse documents are unavailable | Release the Transport Order first. |

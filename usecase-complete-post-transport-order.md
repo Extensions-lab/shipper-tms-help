@@ -1,6 +1,6 @@
 ---
 title: "Use Case: Complete and Post a Transport Order"
-description: "Follow this Shipper TMS use case to complete Transport Order execution, confirm delivery results, post the order to history, and review final records."
+description: "Move a Transport Order through execution and post it to history."
 ---
 
 # Use case: Complete and post a Transport Order
@@ -18,7 +18,7 @@ Use this flow after route, carrier, vehicle, driver, warehouse, charges, and exe
 ## Before you start
 
 - The Transport Order has route lines.
-- Required charges are assigned or handled.
+- Each transport charge has an active link to its source line.
 - Warehouse work is complete if your process requires it.
 - Execution entries and PoD facts are reviewed if required.
 
@@ -27,9 +27,9 @@ Use this flow after route, carrier, vehicle, driver, warehouse, charges, and exe
 1. Open the Transport Order.
 2. Confirm planning is complete.
 3. Choose **In Progress** when execution starts.
-4. Record execution entries or synchronize them from telematics.
+4. Open **Execution Entries** to review delivery events and attachments recorded for the trip. If you also need current provider positions, trips, or routes, choose **Sync Execution Facts**.
 5. Review charge assignments.
-6. Resolve source document charge posting blockers.
+6. Post any linked sales, purchase order or transfer charge lines. A charge linked to an existing line on an open Purchase Invoice can stay on that invoice for later posting.
 7. Choose **Post**.
 8. Open **Posted Transport Orders** and review the posted order.
 
@@ -48,7 +48,7 @@ Use posted history for audit, customer service, or delivery proof review.
 | Problem | What to check |
 |---|---|
 | Post is unavailable | Order must be **In Progress** |
-| Posting fails | Missing route lines, unassigned charges, unposted source charge lines, or required execution data |
+| Posting fails | Check that the order contains route lines and that each charge has an active source link. Check the posting status of the linked document in **Charges**. |
 | Posted order is not found | Confirm posting completed and search Posted Transport Orders |
 
 ## Related

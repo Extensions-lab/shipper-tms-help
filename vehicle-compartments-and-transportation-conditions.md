@@ -1,6 +1,6 @@
 ---
 title: "Vehicle Compartments and Transportation Conditions"
-description: "Plan separated cargo in Shipper TMS by combining vehicle compartments, logistic unit capacity, and transportation conditions for frozen and ambient goods."
+description: "Plan separated cargo by combining vehicle compartments, logistic unit capacity, and transportation conditions."
 ---
 
 # Vehicle Compartments and Transportation Conditions
@@ -67,6 +67,16 @@ In [Truck Load Management](truckloadmanagement.md), candidate requests can appea
 After assignment, **Selected Truck Load** shows the Transport Order, the matched compartment, and the Transport Requests placed under that compartment.
 
 ![Compartment assignment for truck load](resources/truckloadmanagement/screenshot-truck-load-compartment-assignment.png)
+
+## Changing the vehicle configuration
+
+You can change the vehicle type while the Transport Order is **Open**. When the order is saved, assignments remain in compartments that still exist and meet the cargo's transportation conditions. Assignments to removed or incompatible compartments are cleared for both loading and unloading stops. The requests remain in the same order.
+
+In Transport Request Load Planning and Selected Truck Load, requests that need a compartment appear directly under the order with **Compartment required**. An older assignment to a compartment that no longer exists appears with **Compartment missing**. Review the warning and assign the request to a suitable compartment.
+
+If the new vehicle type has no compartments, requests appear directly under the order and do not need a compartment assignment. Clearing the vehicle type also clears the previous configuration and its capacity limits.
+
+Reducing a compartment's capacity keeps the existing cargo placement and shows a warning when an enabled capacity limit is exceeded. Correct missing or incompatible assignments and compartment overloads before releasing the order or starting the trip.
 
 ## Good to know
 

@@ -1,6 +1,6 @@
 ---
 title: "Shipper TMS"
-description: "Start with Shipper TMS help for Business Central, including setup, daily planning, transport requests, orders, carrier selection, telematics, and user guides."
+description: "User documentation for Shipper TMS, a transportation management extension for Microsoft Dynamics 365 Business Central."
 ---
 
 # Shipper TMS Help

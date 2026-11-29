@@ -1,6 +1,6 @@
 ---
 title: "Dispatcher Role Center"
-description: "Use the Shipper TMS Dispatcher Role Center to monitor daily planning cues, open operational lists, handle exceptions, and follow a dispatcher workflow."
+description: "Use the Shipper TMS Dispatcher Role Center as the daily workspace for planning, monitoring, and exception handling."
 ---
 
 # Dispatcher Role Center
@@ -37,7 +37,7 @@ Priority is:
 |---|---|
 | Critical overdue work | A Transport Order is overdue or should already have departed |
 | Missing assignment | A released or active Transport Order is missing a required carrier, vehicle, or driver |
-| Aged request | A Transport Request has waited longer than the configured aging threshold |
+| Aged request | An Open or Released Transport Request was created more than the configured number of hours ago |
 | Planning demand | Released Transport Requests are ready to be planned |
 | Telematics issue | A dispatch, inbound message, or log entry needs attention |
 | Warehouse document gap | A Warehouse Shipment or Warehouse Receipt still has no Transport Order |
@@ -56,6 +56,12 @@ The activities part is split into operational groups.
 
 Choose a cue to open the filtered list behind it. For example, **Overdue** opens Transport Orders whose planned arrival is in the past and that are not posted.
 
+To change when a request appears in **Aged requests**, set **Transport Request Aging Hours** under **Transport Requests** in Shipper TMS Setup. A value of zero uses the 24-hour default.
+
+**Overloaded Loads** checks the maximum planned load along the current route of Open, Released, and In Progress orders. Loading adds cargo and unloading frees capacity before the next stop. For example, two loads of 10 carried one after the other fit a vehicle with a limit of 10; loading both before unloading either exceeds that limit. The cue and its list check weight, volume, footage, and logistic units against the enabled vehicle limits. An exact fit is allowed, and a zero limit is treated as unlimited.
+
+This is a planning warning for the entire route, not a reading of the cargo currently on board. It does not change the order or its release checks. Compartment distribution keeps its separate [capacity policy](transportorder.md#distribute-cargo-to-compartments).
+
 ## Main actions
 
 The top navigation focuses on the pages a dispatcher opens often:
@@ -69,9 +75,11 @@ The top navigation focuses on the pages a dispatcher opens often:
 | **Customer Stop Pre-Planner** | Group released Transport Requests by customer stop before assigning a truck |
 | **Driver Load Management** | Review driver workload and conflicts |
 | **Load Planning** | Assign released requests to Transport Orders from a request-first worksheet |
-| **Telematics Fleet Map** | Review fleet location when telematics is configured |
+| **Telematics Fleet Map** | Review all saved vehicle positions available to you in the current company, across telematics setups |
 
 The creation actions let you create a new **Transport Request** or **Transport Order** directly from the Role Center.
+
+**Telematics Fleet Map** displays the last saved positions without starting synchronization. It requires the Google Map provider and a configured Google API key. To show a smaller set of vehicles, filter **Telematics Vehicle Locations** and use its map actions. See [Fleet Map](telematics.md#fleet-map) for details.
 
 ## Menus
 

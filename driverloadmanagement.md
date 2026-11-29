@@ -1,6 +1,6 @@
 ---
 title: "Driver Load Management"
-description: "Plan transportation work by driver in Shipper TMS, assign vehicles, review current loads, resolve conflicts, and release driver-based operational plans."
+description: "Use Driver Load Management to plan work by driver, assign vehicles, review current loads, and resolve driver conflicts."
 ---
 
 # Driver Load Management
@@ -68,9 +68,12 @@ Use this window when the question is about driver availability or driver workloa
    The manual assignment is removed if the vehicle slot does not already carry a load.
 10. Choose **Open Selected Load** to review the load connected to that driver.
 11. If there is a conflict, choose **Show Driver Conflicts** and review the cause.
+    Select a detail row and choose **Open current transport order** or **Open conflicting transport order** to open the corresponding order. Each action is available when that side of the conflict has a Transport Order.
 12. Use **Open Transport Order** when you need to adjust the execution document itself.
 
 If you need to move work from one driver to another, open the selected load and use **Move to Another Driver** from the load detail page.
+
+Choose **Refresh** after changing a driver's assignments or an order's schedule. Driver Load Management updates the planning data itself; you do not need to open or refresh Truck Load Management first. **Show Driver Conflicts** reads current bookings and updates the worksheet after you close the details.
 
 ## Main actions
 
@@ -81,6 +84,7 @@ If you need to move work from one driver to another, open the selected load and 
 | **Open Selected Load** | Open the truck-load detail for the selected driver |
 | **Open Transport Order** | Open the linked order directly |
 | **Show Driver Conflicts** | Review conflict details for the selected slot |
+| **Refresh** | Update driver assignments, loads, and conflicts from the current plan |
 
 ## Typical workflow
 
@@ -99,8 +103,16 @@ If you need to move work from one driver to another, open the selected load and 
 | Default vehicle | Vehicle suggested from driver or vehicle master data |
 | Linked Transport Order | Load already connected to the driver slot |
 | Load % | Capacity usage of the linked load |
-| Conflict count | Number of driver conflicts for the selected period or slot |
+| Conflict count | Number of distinct pairs of overlapping assignments involving this driver slot; zero is displayed as blank |
 | Status or next step | What the planner should do next for the driver slot |
+
+Conflict checks include the driver's other assignments across time slots and planning dates, even when those assignments are outside the visible filters. A linked Transport Order reserves its slot window, extended by its route schedule and handling time when necessary. A manual assignment without an order reserves the slot window; a default vehicle suggestion alone does not reserve the driver. Assignments whose intervals only touch are not overlapping.
+
+Each conflicting pair is counted once, even if the same order appears in more than one planning slot. The details show both orders, vehicles, and the occupied intervals used for the comparison. If several orders belong to the selected driver slot, conflicts involving any of them are included; **Open Selected Load** continues to open the main load shown on the worksheet.
+
+If a route is rescheduled outside its linked slot, the old row can still show that order. Its conflicts remain visible there using the current route times; the obsolete slot window does not create an extra reservation.
+
+Driver availability issues, such as a scheduling block or an expired license or medical card, are listed separately in the conflict details. They do not increase the overlap count. A driver can therefore be **Unavailable** while the conflict count is blank.
 
 ![Driver conflict details](resources/driverloadmanagement/screenshot-driver-conflict-details.png)
 
@@ -108,7 +120,7 @@ If you need to move work from one driver to another, open the selected load and 
 
 | Conflict | What it usually means | Typical fix |
 |---|---|---|
-| Driver has overlapping work | The same driver is linked to more than one load in the same period or time slot. | Move one load to another driver or change the time slot. |
+| Driver has overlapping work | Two assignments reserve the same driver at overlapping times, including assignments in different slots or on adjacent dates. | Move one load to another driver or adjust its schedule and slot assignment. |
 | Vehicle is not available for the driver slot | The assigned vehicle is already used or does not have a valid truck slot for the same date and time. | Assign another vehicle or move the load. |
 | Default vehicle does not match the plan | The driver has a default vehicle, but the load is planned on another vehicle. | Confirm the manual assignment or clear and reassign the vehicle. |
 | Driver is required before release | Setup requires a driver before releasing the truck load, but the linked order has no driver. | Assign a driver before choosing **Release Load**. |
@@ -129,7 +141,8 @@ If you need to move work from one driver to another, open the selected load and 
 | A driver is missing | Check driver setup, carrier filter, planning period, time slot, depot filter, and blocked status. |
 | **Assign Vehicle** fails | The selected vehicle must have a truck slot for the same date and time slot and must not be occupied by a blocking assignment. |
 | **Clear Assigned Vehicle** fails | You cannot clear the assignment if the related vehicle slot already has a load. |
-| Conflict count is not zero | Use **Show Driver Conflicts** and resolve overlapping assignments or availability problems. |
+| Conflict count is not zero | Use **Show Driver Conflicts** to identify the overlapping assignments and open the affected orders. |
+| Status is **Unavailable**, but the conflict count is blank | Use **Show Driver Conflicts** to check the driver's scheduling block, license, or medical card. These are availability issues, not overlapping assignments. |
 | **Open Selected Load** opens nothing | The driver slot may not yet have a linked Transport Order. Plan the vehicle load first. |
 
 ## Related

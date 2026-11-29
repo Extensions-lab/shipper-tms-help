@@ -1,6 +1,6 @@
 ---
 title: "Transport Request Load Planning"
-description: "Use Transport Request Load Planning to assign released requests to Transport Orders or vehicle compartments in a request-first Shipper TMS planning worksheet."
+description: "Use Transport Request Load Planning to assign released Transport Requests to Transport Orders or compartments in a request-first planning worksheet."
 ---
 
 # Transport Request Load Planning
@@ -59,6 +59,23 @@ Use:
 
 The worksheet filters both the request pool and the planning tree to the selected period.
 
+In **Set Planning Period**, **View by** offers **Day**, **Week**, **Month**, **Quarter**, and **Year**. The same selector is used by Visual Scheduler, Truck Load Management, Driver Load Management, and Customer Stop Pre-Planner.
+
+If a previously saved period type is unsupported, the selector opens on the week containing the original start date. Choose **OK** to apply and save the selection, or **Cancel** to keep the previous settings.
+
+## Filter your planning work
+
+Choose **Filters** to select loading and unloading locations, zone/route combinations, delivery schedules, and transport conditions. Choose **OK** to save your personal selections and update both sections.
+
+- **Pending Transport Requests** shows released requests that match the selected criteria and planning period.
+- **Transport Order Planning** shows empty orders and orders containing at least one request that matches all selected criteria. The route and zone in the Transport Order header do not determine this match.
+- A matching order is shown with all its compartments and assigned requests, including requests outside your filter. Its capacity figures always describe the complete load.
+- Orders must still meet the existing planning-period and status rules: **Open** or **Released**.
+
+Selections within one section are alternatives; different sections must match together on the same request. Blank fields accept any value, and sections without selected entries do not restrict the view. Clearing all selections removes these additional restrictions from both sections.
+
+For example, a manager filtering route A and a manager filtering route B both see an empty order. Once it contains only route A requests, it is shown only in the route A view. If it contains requests for both routes, both managers see the entire order. Use **Refresh** to see changes made by another manager.
+
 ## How to work in this window
 
 Use this window when you start from the list of unplanned requests.
@@ -76,6 +93,8 @@ Use this window when you start from the list of unplanned requests.
 9. Choose **Refresh** after changes made from another page.
 10. Choose **Visual Scheduler** when you need to switch from worksheet planning to timeline planning.
 
+After you confirm an assignment, Shipper TMS checks the current transportation condition of the target order again. If another user changed it to an incompatible condition while the confirmation was open, the assignment is rejected. Refresh the plan and choose a compatible target.
+
 Use this page instead of Truck Load Management when the planner thinks "which requests need to be assigned?" rather than "what should this truck carry?"
 
 ![Load Management request assignment](resources/loadmanagement/screenshot-load-management-assign-requests.png)
@@ -84,6 +103,7 @@ Use this page instead of Truck Load Management when the planner thinks "which re
 
 | Action | Use it for |
 |---|---|
+| **Filters** | Filter pending requests and show empty orders or orders containing at least one matching request |
 | **Assign to New Transport Order** | Create a new Transport Order from the selected pending requests |
 | **Assign to Selected Transport Order/Compartment** | Add the selected pending requests to the selected Transport Order or compartment |
 | **Customer Stop View** | Open Customer Stop Pre-Planner for the selected Transport Order, or for unassigned requests in the current planning period |
@@ -122,7 +142,8 @@ Use this page instead of Truck Load Management when the planner thinks "which re
 
 | Problem | What to check |
 |---|---|
-| A request is missing from the upper list | Confirm the request is **Released**, inside the planning period, and not already assigned to a Transport Order. |
+| A request is missing from the upper list | Confirm the request is **Released**, inside the planning period, not already assigned, and matches your **Filters** selections. |
+| A Transport Order is missing from the lower tree | Check its status and planning period. With active **Filters**, a non-empty order must contain at least one request matching all selected criteria. |
 | **Assign to Selected Transport Order/Compartment** does not do what you expect | Select both the pending request and a valid target order or compartment. |
 | The target order cannot be changed | The target Transport Order must be **Open** for planning changes. |
 | Capacity looks wrong | Review item weights/volumes, logistic unit estimates, vehicle capacity, and compartment setup. |

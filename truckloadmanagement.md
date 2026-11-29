@@ -1,6 +1,6 @@
 ---
 title: "Truck Load Management"
-description: "Plan loads by truck slot in Shipper TMS, review candidate requests, sequence customer stops, check capacity, release loads, and create Transport Orders."
+description: "Use Truck Load Management to plan by truck slot, review candidate requests, and release loads by vehicle, date, and time slot."
 ---
 
 # Truck Load Management
@@ -43,6 +43,7 @@ Do not start here if you only need to choose an external carrier. Use [Carrier S
 ## Before you start
 
 - Configure **Truck Load Time Slot Profile** in [TMS Setup](setup.md).
+- Use non-overlapping windows within that profile for each applicable day. Adjacent windows such as 08:00–12:00 and 12:00–16:00 are allowed.
 - Create vehicles and assign carrier, vehicle unit type, depot, capacity, and default driver when used.
 - Create drivers if driver assignment is required before release.
 - Transport Requests must be **Released** before they can appear as candidates.
@@ -107,6 +108,14 @@ Use the **Candidates** filter to control how strict the lower list should be.
 | **Conflict Count** | Driver, vehicle, slot, or rule conflicts detected for the slot |
 | **Compartment** | Capacity or transport-condition subdivision on the vehicle |
 
+## Driver bookings and slot overruns
+
+A load reserves its driver's whole time slot. When the scheduled stops and their handling time extend beyond that window, the driver remains booked for the full extended period. For example, a load in an 08:00–12:00 slot that finishes unloading at 13:00 books the driver until 13:00.
+
+Candidate checks include the time that the selected request would add to the load. A request that would overlap another booking for the same driver is **Blocked**, even when the other load uses a different vehicle or time slot. The check includes Open, Released, and In Progress orders and bookings across midnight. Intervals that only touch, such as one ending at 12:00 and the next starting at 12:00, do not conflict.
+
+Finishing outside the slot remains a **Warning** when the driver has no competing booking and the other planning checks succeed. Review the warning before assigning the request. An empty load or a manual driver assignment still reserves its slot; a default-driver suggestion alone does not reserve it.
+
 ## Slot status legend
 
 | Slot status | What it means | Planner action |
@@ -125,14 +134,13 @@ Use the **Candidates** filter to control how strict the lower list should be.
 
 ## How to read candidate reasons
 
-Candidate reasons are written for the planner. Use them to decide the next action:
+Choose **All With Reasons** to see why a request is offered or blocked for the selected truck slot.
 
 | Reason type | What it means | What to do |
 |---|---|---|
 | **Eligible** | The request can be added to the selected truck slot. | Add the request if it fits the route and capacity plan. |
 | **Warning** | The request can be possible, but one planning detail needs review. | Review the reason, capacity, time slot, route, and compartment before adding it. |
-| **Blocked** | The request cannot be added in the current state. | Fix the shown blocker or choose another truck slot. |
-| **Conflict** | The selected truck, driver, or time slot has overlapping work or another scheduling conflict. | Open the load or conflict details and move the work, vehicle, driver, or time slot. |
+| **Blocked** | A rule prevents assignment. For example, adding this request would overlap another booking for the same driver. | Read the reason, resolve the conflicting booking or choose another truck slot. |
 
 ![Truck Load Management slot statuses](resources/truckloadmanagement/screenshot-truck-slot-status-legend.png)
 
@@ -151,6 +159,8 @@ Candidate reasons are written for the planner. Use them to decide the next actio
 
 Before **Release Load** succeeds, Shipper TMS checks the selected truck slot.
 
+Driver bookings are checked again using the saved route schedule and handling times. Accepting an earlier warning does not allow release when the resulting load overlaps another booking for that driver.
+
 Common blockers include:
 
 - no linked Transport Order,
@@ -162,6 +172,8 @@ Common blockers include:
 - compartment or transportation-condition rules are not valid.
 
 Fix the blocker, refresh the page, and release again.
+
+Refreshing can reveal conflicts in loads that were already released. It does not automatically reopen or reschedule those orders; review and resolve the conflicting plan.
 
 ## Troubleshooting
 
@@ -175,6 +187,10 @@ Fix the blocker, refresh the page, and release again.
 | The linked order looks wrong | Use **Repair Truck Load Links** to check and repair Transport Order links to truck planning slots for the current period. |
 
 ## Move or remove work
+
+Removal requires the source Transport Order to be **Open**. Moving requires both the source and target Transport Orders to be **Open**. If another user releases the source order while the confirmation dialog is open, the move fails and the request stays on its original load. Refresh the load, review its status, and reopen it if planning changes are still needed.
+
+Move checks consider the work that will remain on the source order after the selected requests are moved. Remaining requests and service stops can still reserve the same driver. An empty order linked to a planning slot also keeps that slot reservation; an emptied order without a slot link no longer reserves route time.
 
 1. Open the selected truck load from **Next Step**, **Load %**, or **Open Transport Order**.
 2. Select the Transport Request row.

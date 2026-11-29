@@ -1,6 +1,6 @@
 ---
 title: "Map Providers"
-description: "Choose and configure Google Maps or Azure Maps in Shipper TMS for geocoding, route display, distance calculations, routing behavior, and secure API keys."
+description: "Choose and configure Google Maps or Azure Maps for geocoding, routing, and distance calculations in Shipper TMS."
 ---
 
 # Map providers
@@ -51,6 +51,14 @@ Map provider keys are secrets.
 - Do not include API keys or subscription keys in screenshots.
 - Mask keys before sharing setup screenshots with support or consultants.
 - Rotate keys according to your provider and company security policy.
+
+## Route optimization limits
+
+**Route Optimization** supports up to **10 distinct delivery points** selected for optimization. Fixed start and end points keep their positions and are included when comparing route distance or duration.
+
+Shipper TMS automatically divides larger distance calculations into requests that fit the Google Maps or Azure Maps limits. You do not need to reduce a ten-point delivery route just because its start or end adds more distance pairs.
+
+If a request fails or a required distance cannot be resolved, optimization stops with an error and does not apply a new stop order. Check the provider message, coordinates, and any manually maintained [distance entries](distance-matrix.md), then retry.
 
 ## Troubleshooting
 

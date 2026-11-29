@@ -1,6 +1,6 @@
 ---
 title: "Vehicles"
-description: "Maintain Shipper TMS vehicle records for capacity checks, compartments, depot defaults, driver defaults, scheduling, telematics mappings, and Transport Orders."
+description: "Maintain vehicles in Shipper TMS for capacity checks, depot defaults, driver defaults, scheduling, and telematics."
 ---
 
 # Vehicles
@@ -90,6 +90,8 @@ When you assign a vehicle on a Transport Order:
 - the vehicle type information can flow into the order,
 - the default driver can be suggested,
 - depot-related route behavior can be applied when configured.
+
+When a carrier automatically selects a vehicle, the vehicle's unit type is kept unless the carrier has a nonblank **Default Unit Type**. See [Carriers](carrier.md#what-happens-on-a-transport-order) for the default priority and what happens when the carrier changes.
 
 ## Related
 

@@ -1,6 +1,6 @@
 ---
 title: "Use Case: Publish a Transport Order to Telematics"
-description: "Follow this Shipper TMS use case to publish a Transport Order to a connected telematics provider, review dispatch status, and troubleshoot provider responses."
+description: "Send a Transport Order dispatch to a connected telematics provider."
 ---
 
 # Use case: Publish a Transport Order to telematics
@@ -29,17 +29,17 @@ Use this flow when the carrier or fleet execution process is managed in a telema
 3. Choose **Publish to Telematics**.
 4. Open **Telematics Dispatches**.
 5. Review publication status, external dispatch ID, external status, and last result.
-6. Use **Refresh from Telematics** or **Sync Execution Facts** after provider-side updates.
+6. After a provider changes the stop sequence, choose **Refresh from Telematics** to preview it. You can apply a new order for the same set of stops. To update driver assignments, positions, trips, or routes, choose **Sync Execution Facts**.
 
 ## Expected result
 
 - A telematics dispatch record is created or updated.
 - Provider-side route or dispatch data is created.
-- Execution facts can be synchronized back when the provider supplies them.
+- Available, enabled streams refresh the provider records for this telematics setup.
 
 ## What to do next
 
-Monitor telematics logs and execution entries. Cancel or refresh the dispatch if the provider-side plan changes.
+Monitor the dispatch and telematics logs. For a delivery signature or photo submitted by your delivery integration, open **Execution Entries** on the Transport Order.
 
 ## Common errors
 
@@ -47,7 +47,7 @@ Monitor telematics logs and execution entries. Cancel or refresh the dispatch if
 |---|---|
 | Publish fails | Provider credentials, carrier setup, vehicle mapping, driver mapping, and route data |
 | External status is missing | Provider response, logs, and dispatch refresh |
-| Execution facts do not appear | Provider event availability, status profile, inbound messages, and sync logs |
+| Trips or positions do not appear | Check the sync result for the setup, the enabled streams, and whether the provider returned data for the vehicle. |
 
 ## Related
 

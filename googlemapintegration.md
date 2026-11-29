@@ -1,6 +1,6 @@
 ---
 title: "Google Maps Integration"
-description: "Configure Google Maps for Shipper TMS, including required APIs, API key creation, Business Central setup, connection verification, routing, and geocoding."
+description: "Create a Google Maps API key and enter it in Shipper TMS for geocoding, route display, and distance calculation."
 ---
 
 # Google Maps integration

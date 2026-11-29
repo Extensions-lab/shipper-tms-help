@@ -1,6 +1,6 @@
 ---
 title: "Visual Scheduler"
-description: "Use the Shipper TMS Visual Scheduler to review demand on a timeline, adjust requests and orders, inspect conflicts, and coordinate daily dispatch work."
+description: "Use Visual Scheduler to review transportation demand on a timeline and adjust requests and orders visually."
 ---
 
 # Visual Scheduler
@@ -97,9 +97,12 @@ Use this window when timing and visual grouping matter more than field-by-field 
 7. Double-click or use the context menu to open the related document.
 8. Use multi-select and create a Transport Order when several eligible requests should become one trip.
    A new Transport Order is created for the selected released requests.
+   After creation succeeds, the chart shows the assigned requests inside the order frame with its number. The assigned requests are cleared from the selection, and **Show Transport Order** becomes available without choosing **Refresh**.
 9. Choose **Refresh** after changes made outside the scheduler.
 
 If a request or order cannot be moved, check the document status. Released or In Progress orders are intentionally protected from visual rescheduling.
+
+If another planner releases or starts a related Transport Order while your scheduler is open, moving or resizing its request is rejected even when the chart still shows the order as Open. The saved request dates remain unchanged. Choose **Refresh** after the error to restore the chart to the saved dates and current status.
 
 ## When to use it
 

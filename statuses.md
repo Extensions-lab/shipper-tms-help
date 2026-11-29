@@ -1,6 +1,6 @@
 ---
 title: "Statuses and Status Profiles"
-description: "Configure Shipper TMS status profiles and statuses for transport execution stages, proof of delivery, process controls, integration updates, and posting flows."
+description: "Use Status Profiles and Statuses to define execution stages for transport processes such as proof of delivery."
 ---
 
 # Statuses and Status Profiles
@@ -51,7 +51,7 @@ Use simple business language that users understand immediately.
 
 ## Where this setup is used
 
-If your company uses Proof of Delivery, select the relevant profile in **Shipper TMS Setup** in **Transport Execution Status Profile**.
+**Transport Execution Status Profile** in **Shipper TMS Setup** supplies the profile when a Transport Order line is created. Existing stops keep their assigned profile when the setup changes. If a delivery integration reports an invalid status, check that the code belongs to the profile on that stop. An integration can record proof of delivery with a blank status code to keep the stop's current status. [Execution Entries](execution-entries.md#proof-of-delivery-scenario)
 
 ## Related
 

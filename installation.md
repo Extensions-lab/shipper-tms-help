@@ -1,6 +1,6 @@
 ---
 title: "Installation"
-description: "Install Shipper TMS from Microsoft AppSource into Dynamics 365 Business Central, check prerequisites, verify the extension, and continue with core setup."
+description: "Install Shipper TMS from AppSource into Microsoft Dynamics 365 Business Central."
 ---
 
 # Installation
@@ -11,9 +11,9 @@ Use this guide to install **Shipper TMS** in your Business Central environment.
 
 ## Before you start
 
-- You need a Business Central environment where apps can be installed.
+- The current Shipper TMS app targets Business Central application and platform version **28.0** or later and requires **Logistic Units 28.6.1.0** or later. Check the dependency version when upgrading an environment with an older Logistic Units installation.
 - You need admin rights in Business Central.
-- Your users will also need Shipper TMS licenses and permission sets after installation.
+- Identify who will plan or manage transport. Those users need a TMS entitlement and permission sets. Users who only release or post linked Business Central source documents can keep using their standard access.
 
 ## Install the app
 
@@ -30,17 +30,18 @@ Use this guide to install **Shipper TMS** in your Business Central environment.
 
 After installation, complete these tasks in order:
 
-1. [Buy licenses](buylicenses.md)
+1. [Check entitlements and buy licenses where needed](buylicenses.md)
 2. [Assign permission sets](assignpermissionsets.md)
 3. [Complete TMS Setup](setup.md)
 
 ## Verify the installation
 
-1. Use **Tell Me**.
-2. Search for **Shipper TMS Setup**.
-3. Open the page.
+1. Use **Tell Me** to open **Shipper TMS License**. Check **Application** and **Version** for the installed extension.
+2. In the target company, open **Shipper TMS Setup** with your setup administrator account.
 
-If the page opens, the extension is installed correctly.
+## Choose the interface language
+
+In Business Central, open **My Settings** and choose **Language**. Shipper TMS includes English (United States) captions and translations for Dutch (Netherlands), French (France), German (Germany), Romanian (Romania), Spanish (Spain), and Turkish (Türkiye). This guide uses the English field and action names.
 
 ## Related
 
