@@ -52,6 +52,8 @@ In **Shipper TMS Setup → Transport Orders**, select **Warehouse Shipment Group
 
 For example, a Transport Order with seven requests shipping from location A and three from location B creates two warehouse shipments in the grouped mode. Requests belonging to another Transport Order are not included.
 
+A customer extension can exclude a Transport Request from warehouse shipments in either mode. If two requests allocate 4 and 6 units of the same sales line and the extension skips the first request, only the remaining 6 units are considered for shipment.
+
 The grouped mode uses the source sales or purchase line's **Location Code**, or the transfer line's **Transfer-from Code**. The location must require shipment handling, and the request's shipper must be a location. A loading stop omitted from the route because of **Ignore for Transport** does not exclude that request's outbound quantities. Repeated route lines for the same request do not add its quantities again.
 
 Each source order line remains identifiable. If several requests in the same Transport Order contain parts of the same source line, their quantities are added together for the warehouse line. Only the quantities allocated to this Transport Order are requested, subject to the quantity still available for warehouse shipment. Different orders are not combined into an anonymous item total.
@@ -83,6 +85,8 @@ Shipment and receipt grouping are independent. You can group inbound receipts fo
 4. Confirm when prompted. If linked warehouse documents already exist, the action checks whether another transfer receipt is due.
 5. Open **Warehouse Shipments** or **Warehouse Receipts**.
 6. Process the warehouse documents according to your warehouse workflow.
+
+A customer extension can copy information such as the vehicle number from the Transport Order into additional fields on each new warehouse shipment or receipt header. This works in both grouping modes.
 
 Expected result:
 

@@ -265,6 +265,7 @@ Expected result:
 | Action | Use it for |
 |---|---|
 | **Check TMS Settings** | Validate whether the minimum required setup is complete |
+| **Change Log** | Open the Shipper TMS release notes in your browser. [Change Log](change-log.md) |
 | **Reports → Report Selections** | Choose reports and layouts for Loading Manifest, Packing List, Bill of Lading, Summary, Delivery Note, Returns, and CMR |
 | **Reports → Set default reports** | Restore the standard report IDs in their default sequence positions; additional rows remain |
 | **Telematics Setups** | Open provider connections for Geotab, Samsara, or Webfleet |

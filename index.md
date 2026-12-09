@@ -193,3 +193,4 @@ Do not start with Truck Load Management if you do not manage vehicles or truck s
 ## Maintenance
 
 - [Frequently asked questions](faq.md)
+- [Change Log](change-log.md)
